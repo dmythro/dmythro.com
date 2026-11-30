@@ -24,7 +24,10 @@ export interface Project {
   description: Record<LocaleCode, string>
   category: ProjectCategory
   status: ProjectStatus
-  /** ISO date (YYYY-MM-DD) the project itself started — usually repo creation. */
+  /**
+   * ISO date (YYYY-MM-DD) the project itself started — usually repo creation.
+   * A bare year (`2016`) when the day is not known, and it is then shown as a year.
+   */
   startedAt: string
   /** ISO date this article first went live here. Drives JSON Feed `date_published`. */
   publishedAt: string
@@ -249,7 +252,7 @@ export const projects: Project[] = [
     },
     category: 'music',
     status: 'wip',
-    startedAt: '2025-08-31',
+    startedAt: '2016',
     publishedAt: '2026-11-30',
     programmingLanguages: ['Rust', 'TypeScript'],
     tags: ['music', 'macos', 'audio', 'plugins', 'rust', 'tauri', 'react', 'desktop', 'ai'],
