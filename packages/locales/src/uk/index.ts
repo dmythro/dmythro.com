@@ -129,7 +129,7 @@ export const uk: Translation = {
       publishedBy: 'Опубліковано',
       on: 'на',
       language: 'Мова',
-      builtWith: 'Зроблено на',
+      builtWith: 'Зроблено з',
       started: 'Початок',
       updated: 'Оновлено',
     },

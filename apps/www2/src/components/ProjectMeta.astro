@@ -95,7 +95,11 @@ const updated = project.updatedAt ?? project.publishedAt
 
     <dt class="text-base-content/50">{t.projects.meta.started}</dt>
     <dd class="text-base-content/80">
-      <time datetime={toIsoDate(project.startedAt)}>{formatDate(project.startedAt, locale)}</time>
+      {/^\d{4}$/.test(project.startedAt) ? (
+        <time datetime={project.startedAt}>{project.startedAt}</time>
+      ) : (
+        <time datetime={toIsoDate(project.startedAt)}>{formatDate(project.startedAt, locale)}</time>
+      )}
     </dd>
 
     <dt class="text-base-content/50">{t.projects.meta.updated}</dt>

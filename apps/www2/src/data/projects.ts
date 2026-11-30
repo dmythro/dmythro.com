@@ -24,7 +24,10 @@ export interface Project {
   description: Record<LocaleCode, string>
   category: ProjectCategory
   status: ProjectStatus
-  /** ISO date (YYYY-MM-DD) the project itself started — usually repo creation. */
+  /**
+   * ISO date (YYYY-MM-DD) the project itself started — usually repo creation.
+   * A bare year (`2016`) when the day is not known, and it is then shown as a year.
+   */
   startedAt: string
   /** ISO date this article first went live here. Drives JSON Feed `date_published`. */
   publishedAt: string
@@ -155,7 +158,7 @@ export const projects: Project[] = [
       },
     ],
     isHighlighted: true,
-    sortOrder: 2,
+    sortOrder: 3,
   },
   {
     slug: 'noizr',
@@ -240,6 +243,57 @@ export const projects: Project[] = [
     isHighlighted: true,
     sortOrder: 1,
   },
+  {
+    slug: 'plugoist',
+    title: { en: 'plugoist.com', uk: 'plugoist.com' },
+    description: {
+      en: 'A macOS app that finds every audio plugin, app and sample library on a Mac, shows what takes the space, and removes what is no longer used.',
+      uk: 'Застосунок для macOS, який знаходить на Mac усі аудіоплагіни, програми й бібліотеки семплів, показує, що займає місце, і видаляє непотрібне.',
+    },
+    category: 'music',
+    status: 'wip',
+    startedAt: '2016',
+    publishedAt: '2026-11-30',
+    programmingLanguages: ['Rust', 'TypeScript'],
+    tags: ['music', 'macos', 'audio', 'plugins', 'rust', 'tauri', 'react', 'desktop', 'ai'],
+    icon: 'music',
+    url: 'https://plugoist.com',
+    related: ['noizr', 'agent-skills', 'string-tension'],
+    uses: [
+      {
+        name: 'Tauri',
+        url: 'https://tauri.app/',
+        role: { en: 'desktop shell', uk: 'оболонка застосунку' },
+      },
+      {
+        name: 'Rust',
+        url: 'https://www.rust-lang.org/',
+        role: { en: 'scanning, sizing, removal', uk: 'сканування, розміри, видалення' },
+      },
+      {
+        name: 'React',
+        url: 'https://react.dev/',
+        role: { en: 'interface', uk: 'інтерфейс' },
+      },
+      {
+        name: 'HeroUI',
+        url: 'https://www.heroui.com/',
+        role: { en: 'components, in the app and on the site', uk: 'компоненти застосунку й сайту' },
+      },
+      {
+        name: 'Bun',
+        url: 'https://bun.sh/',
+        role: { en: 'workspaces, tests, scripts', uk: 'workspaces, тести, скрипти' },
+      },
+      {
+        name: 'Biome',
+        url: 'https://biomejs.dev/',
+        role: { en: 'lint and format', uk: 'лінт і формат' },
+      },
+    ],
+    isHighlighted: true,
+    sortOrder: 2,
+  },
   // annexare pinned repos (bigger, more important)
   {
     slug: 'countries-list',
@@ -278,7 +332,7 @@ export const projects: Project[] = [
     ],
     fallbackStars: 1306,
     isHighlighted: true,
-    sortOrder: 3,
+    sortOrder: 4,
   },
   {
     slug: 'jsonl-logger',
@@ -313,7 +367,7 @@ export const projects: Project[] = [
     organization: { name: 'Annexare', url: 'https://annexare.com/' },
     fallbackStars: 2,
     isHighlighted: true,
-    sortOrder: 4,
+    sortOrder: 5,
   },
   {
     slug: 'graphql-suite',
@@ -368,7 +422,7 @@ export const projects: Project[] = [
     ],
     fallbackStars: 3,
     isHighlighted: true,
-    sortOrder: 5,
+    sortOrder: 6,
   },
   // dmythro pinned repos
   {
@@ -422,7 +476,7 @@ export const projects: Project[] = [
     fallbackStars: 6,
     url: 'https://dmythro.com',
     isHighlighted: true,
-    sortOrder: 6,
+    sortOrder: 7,
   },
   {
     slug: 'terminal-setup',
@@ -454,7 +508,7 @@ export const projects: Project[] = [
     ],
     fallbackStars: 4,
     isHighlighted: true,
-    sortOrder: 7,
+    sortOrder: 8,
   },
   {
     slug: 'agent-skills',
@@ -482,7 +536,7 @@ export const projects: Project[] = [
     ],
     fallbackStars: 3,
     isHighlighted: true,
-    sortOrder: 8,
+    sortOrder: 9,
   },
   {
     slug: 'envs',
@@ -513,7 +567,7 @@ envs setup`,
     ],
     fallbackStars: 0,
     isHighlighted: true,
-    sortOrder: 9,
+    sortOrder: 10,
   },
   // Tools that live on this site rather than in a repo of their own
   {
@@ -559,7 +613,7 @@ envs setup`,
     ],
     fallbackStars: 6,
     isHighlighted: true,
-    sortOrder: 10,
+    sortOrder: 11,
   },
 ]
 
