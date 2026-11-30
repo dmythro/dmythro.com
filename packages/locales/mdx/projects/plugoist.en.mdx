@@ -12,7 +12,7 @@ Removing a plugin by hand meant finding all of that myself, and usually leaving 
 
 The first version was a set of hand-written scripts in plain JavaScript on Node.js, from around 2016 or earlier. I used them to study how plugins keep their data and contents: where each format stores the name, the version and the vendor, and how to get to them by the shortest route. Because of that approach the scripts were already pretty fast, and the scanning speed of the app still rests on it.
 
-The second version was a fully native app in **Swift**. It was already fast, though a bit slower than the current one. Speed is not why I left it. I struggled with native UI in Swift and didn't have the time to get good at it.
+The second version was a fully native app in **Swift**, and [Oleksii](https://github.com/OlKir) helped a lot with its development in 2020–2021. It was already fast, though a bit slower than the current one. Speed is not why I left it. I struggled with native UI in Swift and didn't have the time to get good at it.
 
 So the third version is built on **Tauri**, with Rust underneath and React on top. This is a stack I am effective with, and with the limited time I have for this project, moving forward faster decided it. Rust does the scanning, the size counting and the removal, and the interface runs in the system's own WebView.
 
@@ -43,6 +43,8 @@ In the settings I can mark the DAWs and plugin formats I rely on as essential. T
 ### The everyday things
 
 There is a light and a dark theme, and the app follows the system unless told otherwise. The interface is in English and Ukrainian. New users get a quick onboarding. It is fast to launch, to scan and to work in.
+
+The app icon was designed by [Apostol Nikolay](https://www.behance.net/apostol) in 2021. In 2026 I made minor changes to it and adapted it to Liquid Glass.
 
 ## Where AI helps
 

@@ -259,6 +259,18 @@ export const projects: Project[] = [
     icon: 'music',
     url: 'https://plugoist.com',
     related: ['noizr', 'agent-skills', 'string-tension'],
+    contributors: [
+      {
+        name: 'Oleksii',
+        url: 'https://github.com/OlKir',
+        role: { en: 'Swift version, 2020–2021', uk: 'версія на Swift, 2020–2021' },
+      },
+      {
+        name: 'Apostol Nikolay',
+        url: 'https://www.behance.net/apostol',
+        role: { en: 'app icon, 2021', uk: 'іконка застосунку, 2021' },
+      },
+    ],
     uses: [
       {
         name: 'Tauri',
