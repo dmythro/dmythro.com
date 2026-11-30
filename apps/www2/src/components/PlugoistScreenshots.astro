@@ -1,0 +1,250 @@
+---
+import { ChevronLeft, ChevronRight, Pause, Play } from '@lucide/astro'
+import type { LocaleCode } from '@/utils/i18n'
+
+interface Props {
+  locale: LocaleCode
+}
+
+/** Same files, order and captions as the slideshow on plugoist.com. */
+const shots = [
+  {
+    slot: 'plugins',
+    en: 'Every plugin with its formats, shared content and size',
+    uk: 'Кожен плагін із форматами, спільним вмістом і розміром',
+  },
+  {
+    slot: 'compat',
+    en: 'Intel-only plugins that still run through Rosetta, in one hover',
+    uk: 'Плагіни лише для Intel, які досі працюють через Rosetta, — одним наведенням',
+  },
+  {
+    slot: 'content',
+    en: 'Where a plugin keeps its content, folder by folder',
+    uk: 'Де плагін тримає свій вміст — тека за текою',
+  },
+  {
+    slot: 'select',
+    en: 'Select what you no longer use and see what it frees',
+    uk: 'Позначте непотрібне й одразу побачте, скільки місця звільниться',
+  },
+  {
+    slot: 'delete',
+    en: 'Before anything goes: every path, related apps and shared content',
+    uk: 'Перед видаленням: кожен шлях, пов’язані програми та спільний вміст',
+  },
+  {
+    slot: 'apps',
+    en: 'Audio apps with their versions, content and settings',
+    uk: 'Аудіопрограми з версіями, вмістом і налаштуваннями',
+  },
+  {
+    slot: 'dark',
+    en: 'Light or dark, following your Mac',
+    uk: 'Світла або темна тема — як на вашому Mac',
+  },
+  {
+    slot: 'shared',
+    en: "Shared content, down to each folder of Logic Pro's library",
+    uk: 'Спільний вміст — аж до кожної теки бібліотеки Logic Pro',
+  },
+  {
+    slot: 'stats',
+    en: 'Totals for everything scanned, installed and removed',
+    uk: 'Підсумки: що знайдено, встановлено й видалено',
+  },
+  {
+    slot: 'formats',
+    en: 'Formats by count and by size',
+    uk: 'Формати за кількістю та розміром',
+  },
+] as const
+
+const labels = {
+  en: {
+    region: 'Screenshots of Plugoist',
+    previous: 'Previous screenshot',
+    next: 'Next screenshot',
+    goTo: 'Show screenshot',
+    pause: 'Pause the slideshow',
+    play: 'Play the slideshow',
+  },
+  uk: {
+    region: 'Знімки екрана Plugoist',
+    previous: 'Попередній знімок',
+    next: 'Наступний знімок',
+    goTo: 'Показати знімок',
+    pause: 'Зупинити слайд-шоу',
+    play: 'Запустити слайд-шоу',
+  },
+} as const
+
+const { locale } = Astro.props
+const t = labels[locale]
+const srcset = (slot: string) => `/plugoist/${slot}-800.webp 800w, /plugoist/${slot}.webp 1142w`
+---
+
+{/* Behaves like the slideshow on plugoist.com. Without the script the first slide
+    and its caption are all there is: the controls stay hidden until it runs. */}
+<section
+  class="not-prose my-6 print:hidden"
+  aria-roledescription="carousel"
+  aria-label={t.region}
+  data-slideshow
+  data-label-pause={t.pause}
+  data-label-play={t.play}
+>
+  <div class="relative">
+    <div class="relative touch-pan-y aspect-[1142/855]" data-stage>
+      {shots.map((shot, index) => (
+        <div
+          class="absolute inset-0 opacity-0 pointer-events-none data-active:opacity-100 data-active:pointer-events-auto motion-safe:transition-opacity motion-safe:duration-500"
+          aria-hidden={index === 0 ? 'false' : 'true'}
+          data-slide
+          data-active={index === 0 ? '' : undefined}
+          data-caption={shot[locale]}
+        >
+          {/* Only the first image is requested by the page. The script gives the rest
+              their address when their slide is current or next. */}
+          <img
+            {...(index === 0
+              ? { src: `/plugoist/${shot.slot}.webp`, srcset: srcset(shot.slot) }
+              : { 'data-src': `/plugoist/${shot.slot}.webp`, 'data-srcset': srcset(shot.slot) })}
+            sizes="(min-width: 1024px) 760px, 100vw"
+            width="1142"
+            height="855"
+            alt={shot[locale]}
+            decoding="async"
+            draggable="false"
+            class="h-full w-full object-contain select-none"
+          />
+        </div>
+      ))}
+    </div>
+    <button type="button" class="btn btn-circle btn-sm absolute top-1/2 left-1 -translate-y-1/2" aria-label={t.previous} data-previous hidden>
+      <ChevronLeft class="size-4" />
+    </button>
+    <button type="button" class="btn btn-circle btn-sm absolute top-1/2 right-1 -translate-y-1/2" aria-label={t.next} data-next hidden>
+      <ChevronRight class="size-4" />
+    </button>
+  </div>
+
+  <p class="mt-3 text-center text-sm text-base-content/65" aria-live="off" data-caption-target>
+    {shots[0][locale]}
+  </p>
+
+  <div class="mt-2 flex items-center justify-center gap-2" data-controls hidden>
+    {shots.map((_, index) => (
+      <button
+        type="button"
+        class="h-2 w-2 cursor-pointer rounded-full bg-base-content/30 transition-all hover:bg-base-content/60 aria-[current=true]:w-6 aria-[current=true]:bg-primary"
+        aria-label={`${t.goTo} ${index + 1}`}
+        aria-current={index === 0 ? 'true' : 'false'}
+        data-dot
+      />
+    ))}
+    <button type="button" class="btn btn-ghost btn-circle btn-xs" aria-label={t.pause} data-toggle>
+      <span data-icon-pause><Pause class="size-3.5" /></span>
+      <span data-icon-play hidden><Play class="size-3.5" /></span>
+    </button>
+  </div>
+</section>
+
+<script is:inline>
+  ;(() => {
+    const AUTOPLAY_MS = 6000
+    /** A horizontal drag shorter than this is a tap, not a swipe. */
+    const SWIPE_PX = 40
+
+    function setup(root) {
+      const slides = [...root.querySelectorAll('[data-slide]')]
+      const dots = [...root.querySelectorAll('[data-dot]')]
+      const caption = root.querySelector('[data-caption-target]')
+      const toggle = root.querySelector('[data-toggle]')
+      const stage = root.querySelector('[data-stage]')
+      const count = slides.length
+      let active = 0
+      let timer = 0
+      let hovered = false
+      let focused = false
+      // Reduced motion starts paused, and Play is then the visitor's own choice.
+      let stopped = matchMedia('(prefers-reduced-motion: reduce)').matches
+      let swipeFrom = null
+
+      const want = (index) => {
+        const image = slides[index].querySelector('img[data-src]')
+        if (!image) return
+        image.srcset = image.dataset.srcset
+        image.src = image.dataset.src
+        image.removeAttribute('data-src')
+      }
+
+      const render = () => {
+        const autoplaying = !stopped && !hovered && !focused
+        slides.forEach((slide, index) => {
+          slide.toggleAttribute('data-active', index === active)
+          slide.setAttribute('aria-hidden', String(index !== active))
+        })
+        dots.forEach((dot, index) => dot.setAttribute('aria-current', String(index === active)))
+        caption.textContent = slides[active].dataset.caption
+        caption.setAttribute('aria-live', autoplaying ? 'off' : 'polite')
+        toggle.setAttribute('aria-label', stopped ? root.dataset.labelPlay : root.dataset.labelPause)
+        toggle.querySelector('[data-icon-pause]').hidden = stopped
+        toggle.querySelector('[data-icon-play]').hidden = !stopped
+        want(active)
+        want((active + 1) % count)
+        // Restarted on every render, so a manual change also restarts the wait.
+        clearTimeout(timer)
+        if (autoplaying) timer = setTimeout(() => goTo(active + 1), AUTOPLAY_MS)
+      }
+
+      const goTo = (index) => {
+        active = ((index % count) + count) % count
+        render()
+      }
+
+      root.querySelector('[data-previous]').addEventListener('click', () => goTo(active - 1))
+      root.querySelector('[data-next]').addEventListener('click', () => goTo(active + 1))
+      dots.forEach((dot, index) => dot.addEventListener('click', () => goTo(index)))
+      toggle.addEventListener('click', () => {
+        stopped = !stopped
+        // Pressing Play is itself the focus and hover that would pause it again.
+        hovered = focused = false
+        render()
+      })
+
+      const pauseWhile = (on, off, set) => {
+        root.addEventListener(on, () => (set(true), render()))
+        root.addEventListener(off, () => (set(false), render()))
+      }
+      pauseWhile('pointerenter', 'pointerleave', (value) => (hovered = value))
+      pauseWhile('focusin', 'focusout', (value) => (focused = value))
+
+      stage.addEventListener('pointerdown', (event) => {
+        // Captured, or a drag that ends outside the stage never reports its end.
+        stage.setPointerCapture(event.pointerId)
+        swipeFrom = event.clientX
+      })
+      stage.addEventListener('pointerup', (event) => {
+        const moved = swipeFrom === null ? 0 : event.clientX - swipeFrom
+        swipeFrom = null
+        if (Math.abs(moved) >= SWIPE_PX) goTo(active + (moved < 0 ? 1 : -1))
+      })
+      stage.addEventListener('pointercancel', () => (swipeFrom = null))
+
+      for (const control of root.querySelectorAll('[hidden][data-previous], [hidden][data-next], [hidden][data-controls]')) {
+        control.hidden = false
+      }
+      render()
+      return () => clearTimeout(timer)
+    }
+
+    // The client router keeps this script across navigations, so timers of a page
+    // that was left are cleared before the new page's slideshows start.
+    function init() {
+      window.__slideshowCleanup?.forEach((stop) => stop())
+      window.__slideshowCleanup = [...document.querySelectorAll('[data-slideshow]')].map(setup)
+    }
+    document.addEventListener('astro:page-load', init)
+  })()
+</script>

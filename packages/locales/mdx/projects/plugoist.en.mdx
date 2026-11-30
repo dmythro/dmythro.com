@@ -1,0 +1,61 @@
+**Plugoist** is a macOS app that finds every audio plugin, audio app and sample library on a Mac, and with them their settings, presets and other files, so that a cleanup can be a thorough one. That helps most when those files sit in the iCloud-synced Documents folder. It shows what each thing is and how much space it takes, and removes what I no longer use. I wrote it because I needed one myself.
+
+<PlugoistScreenshots locale="en" />
+
+## Why it exists
+
+A plugin on a Mac is rarely one file. The same plugin gets installed as AU, VST3 and AAX in three folders, its samples go to a fourth and its presets to a fifth, and some of those folders belong to the system. After years of installing things and trying them out, I could no longer tell what I still used, which version of it I had, or where the disk space went.
+
+Removing a plugin by hand meant finding all of that myself, and usually leaving half of it behind.
+
+## Three versions
+
+The first version was a set of hand-written scripts in plain JavaScript on Node.js, from around 2016 or earlier. I used them to study how plugins keep their data and contents: where each format stores the name, the version and the vendor, and how to get to them by the shortest route. Because of that approach the scripts were already pretty fast, and the scanning speed of the app still rests on it.
+
+The second version was a fully native app in **Swift**. It was already fast, though a bit slower than the current one. Speed is not why I left it. I struggled with native UI in Swift and didn't have the time to get good at it.
+
+So the third version is built on [Tauri](https://tauri.app/), with Rust underneath and React on top. This is a stack I am effective with, and with the limited time I have for this project, moving forward faster decided it. Rust does the scanning, the size counting and the removal, and the interface runs in the system's own WebView.
+
+## The hard part is the data
+
+Reading plugin data properly and bringing it together is the key problem this software solves. Plugin metadata is inconsistent, and that is a general problem, not an exception. One version of one plugin can describe itself differently in its AU than in its VST3.
+
+Plugoist reads every format, settles the differences and shows one product with one vendor, one version and all of its files. It is probably still not perfect, as nothing in this world is.
+
+## What's inside
+
+### Every major format
+
+AU, VST2, VST3, CLAP, AAX and LV2, along with standalone audio apps and DAWs. A plugin installed in four formats is one row, and each format's own file and version is a click away.
+
+### Kontakt and shared content
+
+Popular third-party systems are covered too. Plugoist reads the library list that [Kontakt](https://www.native-instruments.com/en/products/komplete/samplers/kontakt-8/) keeps, and shows every library with its size and location, including the ones Kontakt itself has forgotten.
+
+Sample libraries, presets and settings live outside the plugin bundles. The app finds them and links each one to the plugins and apps that use it, so content that nothing uses any more stands out.
+
+### Every step explained
+
+Before anything is removed, the app lists every path it is about to touch. It tries to explain each step, so that the person in front of it is confident in what they are doing.
+
+In the settings I can mark the DAWs and plugin formats I rely on as essential. They are then left unchecked on every removal screen, so they don't get deleted by accident along with something else.
+
+### The everyday things
+
+There is a light and a dark theme, and the app follows the system unless told otherwise. The interface is in English and Ukrainian. New users get a quick onboarding. It is fast to launch, to scan and to work in.
+
+## Where AI helps
+
+AI-assisted development and code review made this project move much faster. But I didn't let AI just generate the code. My approach here is the same as everywhere: clear separation, reusability and testability.
+
+I reviewed every part of the final code by hand. Every utility is covered with tests: functional ones, and speed tests where speed matters. Every use of an API or an integration is documented with the reasoning behind it and the issues it solved, above all the workarounds and the inconsistencies I found along the way.
+
+The [agent skills](/en/projects/agent-skills) I publish come out of this kind of work.
+
+## Status
+
+Plugoist is a passion project. Many friends already use it every day, and they helped test and validate its features.
+
+The first public release is planned for the winter of 2026–27. I am still deciding how to release it and with which set of features. The Mac App Store, for example, limits apps that need access to various user and system folders, and that access is what this app is about.
+
+There is a waitlist on [plugoist.com](https://plugoist.com/).
