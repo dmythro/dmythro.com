@@ -172,11 +172,13 @@ const srcset = (slot: string) => `/plugoist/${slot}-800.webp 800w, /plugoist/${s
       let swipeFrom = null
 
       const want = (index) => {
-        const image = slides[index].querySelector('img[data-src]')
-        if (!image) return
-        image.srcset = image.dataset.srcset
-        image.src = image.dataset.src
-        image.removeAttribute('data-src')
+        const image = slides[index].querySelector('img')
+        if (image.dataset.src) {
+          image.srcset = image.dataset.srcset
+          image.src = image.dataset.src
+          image.removeAttribute('data-src')
+        }
+        return image
       }
 
       const render = () => {
@@ -198,9 +200,21 @@ const srcset = (slot: string) => `/plugoist/${slot}-800.webp 800w, /plugoist/${s
         if (autoplaying) timer = setTimeout(() => goTo(active + 1), AUTOPLAY_MS)
       }
 
+      // A slide is shown once its image has arrived, or the stage would be blank
+      // while it loads. A later choice replaces an earlier one still loading.
+      let pending = -1
       const goTo = (index) => {
-        active = ((index % count) + count) % count
-        render()
+        const target = ((index % count) + count) % count
+        pending = target
+        const show = () => {
+          if (pending !== target) return
+          active = target
+          render()
+        }
+        const image = want(target)
+        if (image.complete) return show()
+        image.addEventListener('load', show, { once: true })
+        image.addEventListener('error', show, { once: true })
       }
 
       root.querySelector('[data-previous]').addEventListener('click', () => goTo(active - 1))
@@ -239,12 +253,13 @@ const srcset = (slot: string) => `/plugoist/${slot}-800.webp 800w, /plugoist/${s
       return () => clearTimeout(timer)
     }
 
-    // The client router keeps this script across navigations, so timers of a page
-    // that was left are cleared before the new page's slideshows start.
-    function init() {
+    // The client router keeps the document, and runs this script again on a return
+    // visit: one listener serves every page, and stops the timers of the page left.
+    if (window.__slideshowInit) return
+    window.__slideshowInit = () => {
       window.__slideshowCleanup?.forEach((stop) => stop())
       window.__slideshowCleanup = [...document.querySelectorAll('[data-slideshow]')].map(setup)
     }
-    document.addEventListener('astro:page-load', init)
+    document.addEventListener('astro:page-load', window.__slideshowInit)
   })()
 </script>
