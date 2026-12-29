@@ -1,7 +1,7 @@
 {
   "name": "dmythro-com",
   "version": "2.0.0",
-  "packageManager": "bun@1.4.4",
+  "packageManager": "bun@1.5.0",
   "private": false,
   "license": "MIT",
   "workspaces": [
@@ -39,7 +39,7 @@
     "turbo": "2.11.11"
   },
   "dependencies": {
-    "@types/bun": "1.4.4",
+    "@types/bun": "1.5.0",
     "baseline-browser-mapping": "2.11.37",
     "caniuse-lite": "1.0.30001826",
     "tailwindcss": "4.3.5"
